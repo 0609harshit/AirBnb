@@ -77,10 +77,13 @@ app.use((req, res, next) => {
 })
 
 
-app.get("*", (req, res) => {
-    res.redirect("https://tripnestfrontend.onrender.com");
+// app.get("*", (req, res) => {
+//     res.redirect("https://tripnestfrontend.onrender.com");
+// });
+app.use("/lists", (req, res) => {
+   res.redirect("https://tripnestfrontend.onrender.com"); 
 });
-app.use("/lists", lists);
+// app.use("/lists", lists);
 app.use("/lists/:id/review", reviews);
 app.use("/", users);
 
